@@ -22,45 +22,32 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as CommunityPageRouteImport } from './routes/community-page'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as ExamRouteImport } from './routes/exam'
+import { Route as LearnRouteImport } from './routes/learn'
+import { Route as ModeSelectionRouteImport } from './routes/mode-selection'
+import { Route as PracticeRouteImport } from './routes/practice'
+import { Route as ProductsRouteImport } from './routes/products'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ProgressRouteImport } from './routes/progress'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as SubjectSelectionRouteImport } from './routes/subject-selection'
 
-const SubjectSelectionRoute = SubjectSelectionRouteImport.update({
-  id: '/subject-selection',
-  path: '/subject-selection',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SignInRoute = SignInRouteImport.update({
-  id: '/sign-in',
-  path: '/sign-in',
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RegisterRoute = RegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProfileRoute = ProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProductsRoute = ProductsRouteImport.update({
-  id: '/products',
-  path: '/products',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PracticeRoute = PracticeRouteImport.update({
-  id: '/practice',
-  path: '/practice',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ModeSelectionRoute = ModeSelectionRouteImport.update({
-  id: '/mode-selection',
-  path: '/mode-selection',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LearnRoute = LearnRouteImport.update({
-  id: '/learn',
-  path: '/learn',
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExamRoute = ExamRouteImport.update({
@@ -68,9 +55,39 @@ const ExamRoute = ExamRouteImport.update({
   path: '/exam',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const LearnRoute = LearnRouteImport.update({
+  id: '/learn',
+  path: '/learn',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ModeSelectionRoute = ModeSelectionRouteImport.update({
+  id: '/mode-selection',
+  path: '/mode-selection',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PracticeRoute = PracticeRouteImport.update({
+  id: '/practice',
+  path: '/practice',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsRoute = ProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgressRoute = ProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityPageRoute = CommunityPageRouteImport.update({
@@ -83,9 +100,9 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const SubjectSelectionRoute = SubjectSelectionRouteImport.update({
+  id: '/subject-selection',
+  path: '/subject-selection',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -100,6 +117,7 @@ export interface FileRoutesByFullPath {
   '/practice': typeof PracticeRoute
   '/products': typeof ProductsRoute
   '/profile': typeof ProfileRoute
+  '/progress': typeof ProgressRoute
   '/register': typeof RegisterRoute
   '/sign-in': typeof SignInRoute
   '/subject-selection': typeof SubjectSelectionRoute
@@ -115,6 +133,7 @@ export interface FileRoutesByTo {
   '/practice': typeof PracticeRoute
   '/products': typeof ProductsRoute
   '/profile': typeof ProfileRoute
+  '/progress': typeof ProgressRoute
   '/register': typeof RegisterRoute
   '/sign-in': typeof SignInRoute
   '/subject-selection': typeof SubjectSelectionRoute
@@ -131,6 +150,7 @@ export interface FileRoutesById {
   '/practice': typeof PracticeRoute
   '/products': typeof ProductsRoute
   '/profile': typeof ProfileRoute
+  '/progress': typeof ProgressRoute
   '/register': typeof RegisterRoute
   '/sign-in': typeof SignInRoute
   '/subject-selection': typeof SubjectSelectionRoute
@@ -148,6 +168,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/products'
     | '/profile'
+    | '/progress'
     | '/register'
     | '/sign-in'
     | '/subject-selection'
@@ -163,6 +184,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/products'
     | '/profile'
+    | '/progress'
     | '/register'
     | '/sign-in'
     | '/subject-selection'
@@ -178,6 +200,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/products'
     | '/profile'
+    | '/progress'
     | '/register'
     | '/sign-in'
     | '/subject-selection'
@@ -194,6 +217,7 @@ export interface RootRouteChildren {
   PracticeRoute: typeof PracticeRoute
   ProductsRoute: typeof ProductsRoute
   ProfileRoute: typeof ProfileRoute
+  ProgressRoute: typeof ProgressRoute
   RegisterRoute: typeof RegisterRoute
   SignInRoute: typeof SignInRoute
   SubjectSelectionRoute: typeof SubjectSelectionRoute
@@ -201,60 +225,25 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/subject-selection': {
-      id: '/subject-selection'
-      path: '/subject-selection'
-      fullPath: '/subject-selection'
-      preLoaderRoute: typeof SubjectSelectionRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sign-in': {
-      id: '/sign-in'
-      path: '/sign-in'
-      fullPath: '/sign-in'
-      preLoaderRoute: typeof SignInRouteImport
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/register': {
-      id: '/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof RegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/profile': {
-      id: '/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof ProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/products': {
-      id: '/products'
-      path: '/products'
-      fullPath: '/products'
-      preLoaderRoute: typeof ProductsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/practice': {
-      id: '/practice'
-      path: '/practice'
-      fullPath: '/practice'
-      preLoaderRoute: typeof PracticeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mode-selection': {
-      id: '/mode-selection'
-      path: '/mode-selection'
-      fullPath: '/mode-selection'
-      preLoaderRoute: typeof ModeSelectionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/learn': {
-      id: '/learn'
-      path: '/learn'
-      fullPath: '/learn'
-      preLoaderRoute: typeof LearnRouteImport
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/exam': {
@@ -264,11 +253,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExamRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
+    '/learn': {
+      id: '/learn'
+      path: '/learn'
+      fullPath: '/learn'
+      preLoaderRoute: typeof LearnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mode-selection': {
+      id: '/mode-selection'
+      path: '/mode-selection'
+      fullPath: '/mode-selection'
+      preLoaderRoute: typeof ModeSelectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/practice': {
+      id: '/practice'
+      path: '/practice'
+      fullPath: '/practice'
+      preLoaderRoute: typeof PracticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products': {
+      id: '/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/progress': {
+      id: '/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof ProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community-page': {
@@ -285,11 +316,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/subject-selection': {
+      id: '/subject-selection'
+      path: '/subject-selection'
+      fullPath: '/subject-selection'
+      preLoaderRoute: typeof SubjectSelectionRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -306,6 +337,7 @@ const rootRouteChildren: RootRouteChildren = {
   PracticeRoute: PracticeRoute,
   ProductsRoute: ProductsRoute,
   ProfileRoute: ProfileRoute,
+  ProgressRoute: ProgressRoute,
   RegisterRoute: RegisterRoute,
   SignInRoute: SignInRoute,
   SubjectSelectionRoute: SubjectSelectionRoute,
