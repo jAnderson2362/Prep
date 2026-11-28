@@ -9,6 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SubjectSelectionRouteImport } from './routes/subject-selection'
+import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ProductsRouteImport } from './routes/products'
+import { Route as PracticeRouteImport } from './routes/practice'
+import { Route as ModeSelectionRouteImport } from './routes/mode-selection'
+import { Route as LearnRouteImport } from './routes/learn'
+import { Route as ExamRouteImport } from './routes/exam'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as CommunityPageRouteImport } from './routes/community-page'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as DashboardRouteImport } from './routes/dashboard'
@@ -78,9 +90,14 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SignInRoute = SignInRouteImport.update({
-  id: '/sign-in',
-  path: '/sign-in',
+const CommunityPageRoute = CommunityPageRouteImport.update({
+  id: '/community-page',
+  path: '/community-page',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SubjectSelectionRoute = SubjectSelectionRouteImport.update({
@@ -92,6 +109,7 @@ const SubjectSelectionRoute = SubjectSelectionRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/community-page': typeof CommunityPageRoute
   '/dashboard': typeof DashboardRoute
   '/exam': typeof ExamRoute
   '/learn': typeof LearnRoute
@@ -107,6 +125,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/community-page': typeof CommunityPageRoute
   '/dashboard': typeof DashboardRoute
   '/exam': typeof ExamRoute
   '/learn': typeof LearnRoute
@@ -123,6 +142,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/community-page': typeof CommunityPageRoute
   '/dashboard': typeof DashboardRoute
   '/exam': typeof ExamRoute
   '/learn': typeof LearnRoute
@@ -140,6 +160,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/community-page'
     | '/dashboard'
     | '/exam'
     | '/learn'
@@ -155,6 +176,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/community-page'
     | '/dashboard'
     | '/exam'
     | '/learn'
@@ -170,6 +192,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/community-page'
     | '/dashboard'
     | '/exam'
     | '/learn'
@@ -186,6 +209,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  CommunityPageRoute: typeof CommunityPageRoute
   DashboardRoute: typeof DashboardRoute
   ExamRoute: typeof ExamRoute
   LearnRoute: typeof LearnRoute
@@ -278,11 +302,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sign-in': {
-      id: '/sign-in'
-      path: '/sign-in'
-      fullPath: '/sign-in'
-      preLoaderRoute: typeof SignInRouteImport
+    '/community-page': {
+      id: '/community-page'
+      path: '/community-page'
+      fullPath: '/community-page'
+      preLoaderRoute: typeof CommunityPageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/subject-selection': {
@@ -298,6 +329,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  CommunityPageRoute: CommunityPageRoute,
   DashboardRoute: DashboardRoute,
   ExamRoute: ExamRoute,
   LearnRoute: LearnRoute,

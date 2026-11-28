@@ -70,97 +70,123 @@ const Navbar = () => {
   const activeLabel = visibleItems.find((item) => item.to === pathname)?.label
 
   return (
-    <>
-      <motion.header
-        initial={{ y: -24, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className={cn(
-          'fixed inset-x-0 top-0 z-50 w-full border-b transition-[border-color,box-shadow,background-color] duration-300',
-          scrolled
-            ? 'glass border-border shadow-soft'
-            : 'border-transparent bg-background/0',
-        )}
-      >
-        <nav
-          aria-label="Main"
-          className="grid h-16 w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 px-4 sm:px-6"
-        >
-          <div className="justify-self-start">
-            <Logo />
-          </div>
+    <nav className="sticky top-0 z-50 flex w-full items-center justify-between bg-[#81a3f8] px-5 py-4 shadow-sm lg:px-8 xl:px-[8%]">
+      {/* Logo placeholder*/}
+      <Link to="/" className="font-bold text-lg w-28">
+        PREP
+      </Link>
 
-          {/* Desktop nav (true centre column) */}
-          <ul className="hidden items-center gap-1 rounded-full border border-border/70 bg-card/60 p-1 shadow-soft backdrop-blur lg:flex">
-            {visibleItems.map((item) => {
-              const isActive = item.label === activeLabel
-              return (
-                <li key={item.label} className="relative">
-                  <Link
-                    to={item.to}
-                    className={cn(
-                      'relative z-10 inline-flex h-8 items-center justify-center rounded-full px-4 text-sm leading-none font-medium transition-colors',
-                      isActive
-                        ? 'text-primary-foreground'
-                        : 'text-muted-foreground hover:text-foreground',
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      className="absolute inset-0 rounded-full bg-primary shadow-soft"
-                      transition={{
-                        type: 'spring',
-                        stiffness: 380,
-                        damping: 32,
-                      }}
-                    />
-                  )}
-                </li>
-              )
-            })}
-          </ul>
-
-          <div className="flex items-center gap-2 justify-self-end sm:gap-3">
-            <ThemeToggle />
-
-            <div className="hidden items-center gap-2 lg:flex">
-              {isLoggedIn ? (
-                <>
-                  <Button variant="outline" size="sm" onClick={handleSignOut}>
-                    Sign out
-                  </Button>
-                  <Link
-                    to="/profile"
-                    aria-label="Profile"
-                    title="Profile"
-                    className="rounded-full shadow-soft transition-[transform,box-shadow] duration-200 hover:shadow-lift active:scale-95"
-                  >
-                    <Avatar src={avatar} icon className="size-10" />
-                  </Link>
-                </>
-              ) : (
-                <>
-                  <Button variant="ghost" size="sm" asChild>
-                    <Link to="/sign-in">Sign in</Link>
-                  </Button>
-                  <Button size="sm" asChild>
-                    <Link to="/register">Get started</Link>
-                  </Button>
-                </>
-              )}
-            </div>
-
-            {/* Mobile menu button */}
-            <Button
-              variant="outline"
-              size="icon"
-              className="lg:hidden"
-              aria-label="Open menu"
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen(true)}
+      {/* Nav */}
+      <ul className="hidden md:flex items-center gap-8 rounded-full px-12 py-3">
+        <li>
+          <Link
+            to="/"
+            activeOptions={{ exact: true }}
+            activeProps={{
+              className: 'border-b-2 border-blue-600 text-blue-600',
+            }}
+            inactiveProps={{
+              className: 'hover:text-blue-600',
+            }}
+          >
+            Home
+          </Link>
+        </li>
+        <li>
+          <Link
+            to="/about"
+            activeOptions={{ exact: true }}
+            activeProps={{
+              className: 'border-b-2 border-blue-600 text-blue-600',
+            }}
+            inactiveProps={{
+              className: 'hover:text-blue-600',
+            }}
+          >
+            About
+          </Link>
+        </li>
+        <li>
+          <Link
+            to="/products"
+            activeOptions={{ exact: true }}
+            activeProps={{
+              className: 'border-b-2 border-blue-600 text-blue-600',
+            }}
+            inactiveProps={{
+              className: 'hover:text-blue-600',
+            }}
+          >
+            Products
+          </Link>
+        </li>
+        <li>
+          <Link
+            to="/subject-selection"
+            activeOptions={{ exact: true }}
+            activeProps={{
+              className: 'border-b-2 border-blue-600 text-blue-600',
+            }}
+            inactiveProps={{
+              className: 'hover:text-blue-600',
+            }}
+          >
+            Subject Selection
+          </Link>
+        </li>
+        <li>
+          <Link
+             to="/community-page"
+             activeOptions={{ exact: true }}
+             activeProps={{
+             className: 'border-b-2 border-blue-600 text-blue-600',
+             }}
+             inactiveProps={{
+              className: 'hover:text-blue-600',
+            }}
+            >
+            Community
+          </Link>
+        </li>
+        <li>
+          <Link
+            to="/"
+            activeOptions={{ exact: true }}
+            activeProps={{
+              className: 'border-b-2 border-blue-600 text-blue-600',
+            }}
+            inactiveProps={{
+              className: 'hover:text-blue-600',
+            }}
+          >
+            Pricing
+          </Link>
+        </li>
+        <li>
+          <Link
+            to="/"
+            activeOptions={{ exact: true }}
+            activeProps={{
+              className: 'border-b-2 border-blue-600 text-blue-600',
+            }}
+            inactiveProps={{
+              className: 'hover:text-blue-600',
+            }}
+          >
+            Contact
+          </Link>
+        </li>
+        <li>
+          {isLoggedIn && (
+            <Link
+              to="/dashboard"
+              activeOptions={{ exact: true }}
+              activeProps={{
+                className: 'border-b-2 border-blue-600 text-blue-600',
+              }}
+              inactiveProps={{
+                className: 'hover:text-blue-600',
+              }}
             >
               <Menu />
             </Button>
@@ -241,38 +267,43 @@ const Navbar = () => {
                 })}
               </motion.ul>
 
-              <div className="flex flex-col gap-2 border-t border-border p-4">
-                {isLoggedIn ? (
-                  <>
-                    <Button asChild>
-                      <Link to="/profile" onClick={() => setMenuOpen(false)}>
-                        Profile
-                      </Link>
-                    </Button>
-                    <Button variant="outline" onClick={handleSignOut}>
-                      Sign out
-                    </Button>
-                  </>
-                ) : (
-                  <>
-                    <Button variant="outline" asChild>
-                      <Link to="/sign-in" onClick={() => setMenuOpen(false)}>
-                        Sign in
-                      </Link>
-                    </Button>
-                    <Button asChild>
-                      <Link to="/register" onClick={() => setMenuOpen(false)}>
-                        Get started
-                      </Link>
-                    </Button>
-                  </>
-                )}
-              </div>
-            </motion.aside>
-          </>
-        )}
-      </AnimatePresence>
-    </>
+      {/* Mobile Nav */}
+      <div
+        className={`fixed top-0 right-0 h-screen w-64 bg-[#81a3f8] transition-transform duration-300 md:hidden
+                ${menuOpen ? 'translate-x-0' : 'translate-x-full'}`}
+      >
+        <button
+          className="absolute top-4 right-4"
+          onClick={() => setMenuOpen(false)}
+        >
+          ✕
+        </button>
+
+        <div className="flex flex-col gap-6 mt-20 px-6">
+          <Link to="/" onClick={() => setMenuOpen(false)}>
+            Home
+          </Link>
+          <Link to="/about" onClick={() => setMenuOpen(false)}>
+            About
+          </Link>
+          <Link to="/products" onClick={() => setMenuOpen(false)}>
+            Products
+          </Link>
+          <Link to="/" onClick={() => setMenuOpen(false)}>
+            Features
+          </Link>
+          <Link to="/community-page" onClick={() => setMenuOpen(false)}>
+            Community
+          </Link>
+          <Link to="/" onClick={() => setMenuOpen(false)}>
+            Pricing
+          </Link>
+          <Link to="/" onClick={() => setMenuOpen(false)}>
+            Contact
+          </Link>
+        </div>
+      </div>
+    </nav>
   )
 }
 
